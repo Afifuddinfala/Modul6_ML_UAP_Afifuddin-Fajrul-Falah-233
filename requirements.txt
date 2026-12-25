@@ -1,0 +1,9 @@
+torch
+transformers
+huggingface_hub
+streamlit>=1.50
+lime
+scikit-learn
+pandas
+numpy
+matplotlib

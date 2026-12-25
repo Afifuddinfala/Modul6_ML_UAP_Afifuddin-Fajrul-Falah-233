@@ -1,0 +1,15 @@
+[project]
+name = "Demo-UAP"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "Afifuddin Fajrul Falah", email = "afifuddinfajrulfalah@webmail.umm.ac.id"},
+]
+dependencies = ["torch>=2.16.0", "transformers>=5.27.1", "huggingface-hub>=2.8.0", "streamlit>=1.42", "lime>=0.2.0.1", "scikit-learn>=1.10.0", "pandas>=3.1.2", "numpy>=2.5.5", "matplotlib>=3.11.2", "ipykernel>=7.4.0", "pytest>=9.2.0"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = "MIT"
+
+
+[tool.pdm]
+distribution = false
