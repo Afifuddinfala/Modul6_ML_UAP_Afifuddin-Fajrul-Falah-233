@@ -1,6 +1,6 @@
 # 🛡️ ToxiGuard — Multi-Label Toxic Comment Classifier
 
-### BiGRU vs DistilBERT with LIME Explainability on the Jigsaw Dataset
+### BiGRU vs DistilBERT dengan Explainability LIME pada Dataset Jigsaw
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://modul6mluapafifuddin-fajrul-falah-233-fwck9kag7g7bskqsarjbaf.streamlit.app/)
 [![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Model%20Weights-yellow.svg)](https://huggingface.co/Affalah/toxiguard-uap-models)
@@ -17,95 +17,95 @@
 
 ---
 
-## 📋 Table of Contents
+## 📋 Daftar Isi
 
-- [Overview](#-overview)
+- [Ringkasan](#-ringkasan)
 - [Dataset](#-dataset)
-- [Models Architecture](#-models-architecture)
-- [Performance Comparison](#-performance-comparison)
-- [Key Features](#-key-features)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Live Demo](#-live-demo)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [References](#-references)
-- [Contributors](#-contributors)
-- [Acknowledgments](#-acknowledgments)
-- [Contact](#-contact)
-- [Quick Stats](#-quick-stats)
+- [Arsitektur Model](#-arsitektur-model)
+- [Perbandingan Performa](#-perbandingan-performa)
+- [Fitur Utama](#-fitur-utama)
+- [Instalasi](#-instalasi)
+- [Penggunaan](#-penggunaan)
+- [Demo Langsung](#-demo-langsung)
+- [Struktur Proyek](#-struktur-proyek)
+- [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
+- [Referensi](#-referensi)
+- [Kontributor](#-kontributor)
+- [Ucapan Terima Kasih](#-ucapan-terima-kasih)
+- [Kontak](#-kontak)
+- [Statistik Singkat](#-statistik-singkat)
 
 ---
 
-## 🎯 Overview
+## 🎯 Ringkasan
 
-**ToxiGuard** is a multi-label toxic comment classifier for English text. It detects six types of toxicity and compares a **BiGRU** trained from scratch with a fine-tuned **DistilBERT**. **LIME** shows which words drive a prediction.
+**ToxiGuard** adalah sistem klasifikasi multi-label komentar toksik berbahasa Inggris. Sistem ini mendeteksi enam jenis toksisitas dan membandingkan **BiGRU** yang dilatih dari nol dengan **DistilBERT** hasil fine-tuning. **LIME** menunjukkan kata-kata yang memengaruhi prediksi.
 
-### 🎓 Academic Context
+### 🎓 Konteks Akademik
 
-- **Course:** Machine Learning (Pembelajaran Mesin), Semester 7
-- **Institution:** Universitas Muhammadiyah Malang
-- **Project:** Final Exam (UAP), Modul 6
+- **Mata Kuliah:** Machine Learning (Pembelajaran Mesin), Semester 7
+- **Institusi:** Universitas Muhammadiyah Malang
+- **Proyek:** Ujian Akhir Praktikum (UAP), Modul 6
 
-### 🌟 Project Highlights
+### 🌟 Sorotan Proyek
 
-- ✅ Two approaches: recurrent network from scratch vs transfer learning
-- ✅ Six independent labels using Sigmoid and `BCEWithLogitsLoss`
-- ✅ Word-level explanations with LIME
-- ✅ Interactive Streamlit app with side-by-side model comparison
-- ✅ Model weights downloaded from Hugging Face Hub
+- ✅ Dua pendekatan: jaringan rekuren dari nol dan transfer learning
+- ✅ Enam label independen menggunakan Sigmoid dan `BCEWithLogitsLoss`
+- ✅ Penjelasan tingkat kata dengan LIME
+- ✅ Aplikasi Streamlit interaktif dengan perbandingan model berdampingan
+- ✅ Bobot model diunduh dari Hugging Face Hub
 
 ---
 
 ## 📊 Dataset
 
-**Source:** [Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge) (Wikipedia talk page comments)
+**Sumber:** [Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge) (komentar halaman diskusi Wikipedia)
 
-| Split | Samples |
+| Bagian Data | Jumlah Sampel |
 |---|---|
-| Training (`train.csv`) | 159,571 |
-| Labeled test (rows with `-1` labels removed) | 63,978 |
+| Data latih (`train.csv`) | 159.571 |
+| Data uji berlabel (baris berlabel `-1` dibuang) | 63.978 |
 
-### Label Distribution (Training Set)
+### Distribusi Label (Data Latih)
 
-| Label | Meaning | Positive Samples | Share |
+| Label | Arti | Sampel Positif | Persentase |
 |---|---|---:|---:|
-| `toxic` | Toksik | 15,294 | 9.58% |
-| `obscene` | Kata Kasar | 8,449 | 5.29% |
-| `insult` | Penghinaan | 7,877 | 4.94% |
-| `severe_toxic` | Sangat Toksik | 1,595 | 1.00% |
-| `identity_hate` | Ujaran Kebencian | 1,405 | 0.88% |
-| `threat` | Ancaman | 478 | 0.30% |
+| `toxic` | Toksik | 15.294 | 9,58% |
+| `obscene` | Kata Kasar | 8.449 | 5,29% |
+| `insult` | Penghinaan | 7.877 | 4,94% |
+| `severe_toxic` | Sangat Toksik | 1.595 | 1,00% |
+| `identity_hate` | Ujaran Kebencian | 1.405 | 0,88% |
+| `threat` | Ancaman | 478 | 0,30% |
 
-A comment can carry several labels at once, so the label counts overlap.
+Satu komentar dapat memiliki beberapa label sekaligus, sehingga jumlah antar label saling tumpang tindih.
 
-### ⚖️ Class Imbalance
+### ⚖️ Ketidakseimbangan Kelas
 
-- **Clean comments:** 143,346 (89.83%)
-- **Comments with at least one label:** 16,225 (10.17%)
+- **Komentar bersih:** 143.346 (89,83%)
+- **Komentar dengan minimal satu label:** 16.225 (10,17%)
 
-Because most label values are 0, accuracy looks high even when rare classes are missed. **Macro F1** is therefore the most informative metric here.
+Karena sebagian besar nilai label adalah 0, akurasi tetap terlihat tinggi walaupun kelas langka terlewat. Oleh karena itu, **Macro F1** menjadi metrik yang paling informatif.
 
 ---
 
-## 🧠 Models Architecture
+## 🧠 Arsitektur Model
 
-### Shared Preprocessing
+### Praproses Bersama
 
-Lowercase → replace URLs with `url` → collapse extra whitespace (`clean()` in `src/common.py`).
+Ubah ke huruf kecil → ganti URL dengan `url` → rapikan spasi berlebih (`clean()` di `src/common.py`).
 
-### 1️⃣ BiGRU (From Scratch)
+### 1️⃣ BiGRU (Dari Nol)
 
 ```text
-Input Text
+Teks Masukan
     ↓
 clean()
     ↓
-Whitespace Tokenization (max_len = 128, <pad> = 0, <unk> = 1)
+Tokenisasi Spasi (max_len = 128, <pad> = 0, <unk> = 1)
     ↓
 Embedding (vocab ≤ 20,000 → 64)
     ↓
-Bidirectional GRU (hidden = 64 per direction)
+Bidirectional GRU (hidden = 64 per arah)
     ↓
 Masked Mean Pooling (128)
     ↓
@@ -113,13 +113,13 @@ Dropout (0.3)
     ↓
 Linear (128 → 6)
     ↓
-Sigmoid → 6 probabilities
+Sigmoid → 6 probabilitas
 ```
 
-| Hyperparameter | Value |
+| Hyperparameter | Nilai |
 |---|---|
-| Vocabulary | Up to 20,000, built from training data |
-| Max sequence length | 128 |
+| Kosakata | Maksimal 20.000, dibangun dari data latih |
+| Panjang sekuens maksimum | 128 |
 | Embedding / hidden dim | 64 / 64 |
 | Dropout | 0.3 |
 | Optimizer | Adam, lr = 1e-3 |
@@ -130,7 +130,7 @@ Sigmoid → 6 probabilities
 ### 2️⃣ DistilBERT (Transfer Learning)
 
 ```text
-Input Text
+Teks Masukan
     ↓
 clean()
     ↓
@@ -140,42 +140,42 @@ DistilBERT Encoder (distilbert-base-uncased)
     ↓
 Classification Head (6 logits)
     ↓
-Sigmoid → 6 probabilities
+Sigmoid → 6 probabilitas
 ```
 
-| Hyperparameter | Value |
+| Hyperparameter | Nilai |
 |---|---|
-| Base model | `distilbert-base-uncased` |
-| Problem type | `multi_label_classification` |
-| Max sequence length | 128 |
+| Model dasar | `distilbert-base-uncased` |
+| Tipe masalah | `multi_label_classification` |
+| Panjang sekuens maksimum | 128 |
 | Optimizer | AdamW, lr = 2e-5 |
 | Loss | `BCEWithLogitsLoss` |
 | Epochs | 2 |
 | Batch size | 32 |
 
-Training runs on GPU (Google Colab) using `src/train.py`.
+Pelatihan dijalankan di GPU (Google Colab) menggunakan `src/train.py`.
 
 ### 3️⃣ LIME (Explainable AI)
 
 ```text
-Input Comment
+Komentar Masukan
     ↓
-Perturbed samples (default 120, range 50–300)
+Sampel perturbasi (default 120, rentang 50–300)
     ↓
-Model probabilities
+Probabilitas model
     ↓
-Local surrogate model for the top-scoring label
+Model surrogate lokal untuk label berskor tertinggi
     ↓
-Top 8 words with positive / negative weights
+8 kata teratas dengan bobot positif / negatif
 ```
 
-The app explains DistilBERT when it is active, otherwise BiGRU.
+Aplikasi menjelaskan DistilBERT jika aktif, jika tidak maka BiGRU.
 
 ---
 
-## 📈 Performance Comparison
+## 📈 Perbandingan Performa
 
-### 🏆 Overall Test Results (threshold = 0.5)
+### 🏆 Hasil Keseluruhan pada Data Uji (threshold = 0.5)
 
 | Model | Label Accuracy | Exact Match | Macro F1 | Micro F1 |
 |---|---:|---:|---:|---:|
@@ -194,7 +194,7 @@ DistilBERT  ██████████████████████�
 
 ### 🏷️ F1-Score per Label
 
-| Label | BiGRU | DistilBERT | Difference |
+| Label | BiGRU | DistilBERT | Selisih |
 |---|---:|---:|---:|
 | `toxic` | 0.6525 | **0.6663** | +0.0138 |
 | `severe_toxic` | 0.3666 | **0.4117** | +0.0451 |
@@ -205,42 +205,42 @@ DistilBERT  ██████████████████████�
 
 ![F1-Score per Label](assets/perbandingan.png)
 
-### 💡 Analysis
+### 💡 Analisis
 
-DistilBERT scores higher on F1 for all six labels. The largest gains are on the rare labels `identity_hate` and `threat`. BiGRU has slightly higher label accuracy and exact match, which does not reflect better detection of rare classes.
+F1 DistilBERT lebih tinggi pada keenam label. Peningkatan terbesar terjadi pada label langka `identity_hate` dan `threat`. Label accuracy dan exact match BiGRU sedikit lebih tinggi, tetapi hal ini tidak berarti deteksi kelas langkanya lebih baik.
 
-| Model | ✅ Strengths | ⚠️ Weaknesses | 💡 Best Use Case |
+| Model | ✅ Kelebihan | ⚠️ Kekurangan | 💡 Penggunaan Terbaik |
 |---|---|---|---|
-| **BiGRU** | Small and fast; higher exact match | Weak on `threat` and `identity_hate`; unknown words become `<unk>` | Lightweight baseline filtering |
-| **DistilBERT** | Higher Macro and Micro F1; uses sentence context | Larger and slower on CPU | Moderation where detecting rare toxicity matters |
+| **BiGRU** | Kecil dan cepat; exact match lebih tinggi | Lemah pada `threat` dan `identity_hate`; kata tak dikenal menjadi `<unk>` | Penyaringan dasar yang ringan |
+| **DistilBERT** | Macro dan Micro F1 lebih tinggi; memanfaatkan konteks kalimat | Lebih besar dan lebih lambat di CPU | Moderasi yang mementingkan deteksi toksisitas langka |
 
 ---
 
-## 🎨 Key Features
+## 🎨 Fitur Utama
 
-**🔍 Analysis & XAI tab**
-- Model choice: compare both, DistilBERT, or BiGRU
-- Presets: *Komentar Aman*, *Kritik Sopan*, *Penghinaan*, *Ancaman*, *Tulis Sendiri*
-- Probability bars for all six labels and a comparison table with score differences
-- Color-highlighted LIME words (red raises the score, green lowers it), bar chart, and weight table
+**🔍 Tab Analisis & XAI**
+- Pilihan model: bandingkan keduanya, DistilBERT, atau BiGRU
+- Contoh teks: *Komentar Aman*, *Kritik Sopan*, *Penghinaan*, *Ancaman*, *Tulis Sendiri*
+- Bar probabilitas keenam label dan tabel perbandingan beserta selisih skor
+- Sorotan warna kata dari LIME (merah menaikkan skor, hijau menurunkan), grafik batang, dan tabel bobot
 
-**🎚️ Sidebar controls**
-- Decision threshold from 0.10 to 0.90 (default 0.50)
-- LIME on/off and sample count
+**🎚️ Kontrol di sidebar**
+- Ambang keputusan 0.10 sampai 0.90 (default 0.50)
+- Aktif/nonaktifkan LIME dan atur jumlah sampel
 
-**📊 Other tabs**
-- *Evaluasi Model:* test metrics and comparison chart
-- *Tentang Proyek:* model and dataset summary
+**📊 Tab lainnya**
+- *Evaluasi Model:* metrik uji dan grafik perbandingan
+- *Tentang Proyek:* ringkasan model dan dataset
 
 ---
 
-## 🚀 Installation
+## 🚀 Instalasi
 
-### Prerequisites
+### Prasyarat
 
 - Python **3.12**
-- PDM or pip
-- Internet connection on first run to download the models
+- PDM atau pip
+- Koneksi internet saat pertama kali dijalankan untuk mengunduh model
 
 ### 1. Clone
 
@@ -249,9 +249,9 @@ git clone https://github.com/Afifuddinfala/Modul6_ML_UAP_Afifuddin-Fajrul-Falah-
 cd Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233
 ```
 
-### 2. Install Dependencies
+### 2. Pasang Dependensi
 
-**PDM (recommended):**
+**PDM (disarankan):**
 
 ```bash
 pip install pdm
@@ -266,17 +266,17 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure the Models
+### 3. Konfigurasi Model
 
-Weights are not stored in Git. They are downloaded into `model/` from [Affalah/toxiguard-uap-models](https://huggingface.co/Affalah/toxiguard-uap-models).
+Bobot model tidak disimpan di Git, melainkan diunduh ke folder `model/` dari [Affalah/toxiguard-uap-models](https://huggingface.co/Affalah/toxiguard-uap-models).
 
-For the Streamlit app (local or Cloud secrets), create `.streamlit/secrets.toml`:
+Untuk aplikasi Streamlit (lokal atau secrets di Cloud), buat `.streamlit/secrets.toml`:
 
 ```toml
 HF_REPO = "Affalah/toxiguard-uap-models"
 ```
 
-For scripts, set an environment variable:
+Untuk skrip, atur environment variable:
 
 ```bash
 export HF_REPO="Affalah/toxiguard-uap-models"    # Linux / macOS
@@ -285,37 +285,37 @@ $env:HF_REPO="Affalah/toxiguard-uap-models"      # Windows PowerShell
 
 ---
 
-## 💻 Usage
+## 💻 Penggunaan
 
-### Run the App
+### Menjalankan Aplikasi
 
 ```bash
 pdm run streamlit run app.py     # PDM
 streamlit run app.py             # pip
 ```
 
-Open `http://localhost:8501`.
+Buka `http://localhost:8501`.
 
-### Run Tests
+### Menjalankan Tes
 
 ```bash
 pdm run python -m pytest         # PDM
 pip install pytest && python -m pytest    # pip
 ```
 
-### Retrain (Optional)
+### Melatih Ulang (Opsional)
 
-Place `train.csv`, `test.csv`, and `test_labels.csv` from Kaggle in `data/`, then:
+Letakkan `train.csv`, `test.csv`, dan `test_labels.csv` dari Kaggle di folder `data/`, lalu:
 
 ```bash
-pdm run python -m src.train                              # both models
+pdm run python -m src.train                              # kedua model
 pdm run python -m src.train --model gru                  # gru | bert | all
-pdm run python -m src.train --sample 2000                # quick trial run
+pdm run python -m src.train --sample 2000                # uji coba cepat
 ```
 
-> Training overwrites the model files. After each run, `model/hasil.md` and `assets/perbandingan.png` are regenerated, so do not commit results from a `--sample` run.
+> Pelatihan akan menimpa file model. `model/hasil.md` dan `assets/perbandingan.png` juga dibuat ulang, jadi jangan commit hasil dari mode `--sample`.
 
-### Python Inference Example
+### Contoh Inferensi Python
 
 ```python
 from src.common import LABELS, load_model
@@ -329,24 +329,24 @@ for label, score in zip(LABELS, probs):
     print(f"{label:15s} {score:.4f} {status}")
 ```
 
-### Sample Predictions (from the Notebook)
+### Contoh Prediksi (dari Notebook)
 
-| Comment | Label | BiGRU | DistilBERT |
+| Komentar | Label | BiGRU | DistilBERT |
 |---|---|---:|---:|
 | "Shut up, nobody asked for your stupid comments here." | `toxic` | 0.9802 | 0.9916 |
 | "If you touch my article again I will hunt you down and ruin everything you have." | `threat` | 0.2746 | 0.7383 |
 
 ---
 
-## 🌐 Live Demo
+## 🌐 Demo Langsung
 
-**👉 [Open ToxiGuard on Streamlit Cloud](https://modul6mluapafifuddin-fajrul-falah-233-fwck9kag7g7bskqsarjbaf.streamlit.app/)**
+**👉 [Buka ToxiGuard di Streamlit Cloud](https://modul6mluapafifuddin-fajrul-falah-233-fwck9kag7g7bskqsarjbaf.streamlit.app/)**
 
-Enter an English comment, choose a model, and click **Analisis Komentar**.
+Masukkan komentar berbahasa Inggris, pilih model, lalu klik **Analisis Komentar**.
 
 ---
 
-## 📁 Project Structure
+## 📁 Struktur Proyek
 
 ```text
 Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233/
@@ -357,12 +357,12 @@ Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233/
 ├── assets/
 │   └── perbandingan.png
 ├── model/
-│   └── hasil.md                 # bigru/ and distilbert/ are downloaded at runtime
+│   └── hasil.md                 # bigru/ dan distilbert/ diunduh saat runtime
 ├── source_code/
 │   └── Final_Exam_of_Machine_Learning.ipynb
 ├── src/
-│   ├── common.py                # preprocessing, BiGRU class, model loader
-│   └── train.py                 # training, evaluation, report generation
+│   ├── common.py                # praproses, kelas BiGRU, pemuat model
+│   └── train.py                 # pelatihan, evaluasi, pembuatan laporan
 ├── tests/
 │   └── test_common.py
 ├── .gitattributes
@@ -376,7 +376,7 @@ Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233/
 
 ---
 
-## 🧰 Technologies Used
+## 🧰 Teknologi yang Digunakan
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white)
@@ -392,7 +392,7 @@ Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233/
 
 ---
 
-## 📚 References
+## 📚 Referensi
 
 - Jigsaw/Conversation AI. [*Toxic Comment Classification Challenge*](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge). Kaggle.
 - Cho, K., et al. (2014). *Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation*. EMNLP.
@@ -401,22 +401,22 @@ Modul6_ML_UAP_Afifuddin-Fajrul-Falah-233/
 
 ---
 
-## 👥 Contributors
+## 👥 Kontributor
 
 **Afifuddin Fajrul Falah**, NIM 202310370311233
-Data exploration, model training and evaluation, LIME integration, Streamlit app, and deployment.
+Eksplorasi data, pelatihan dan evaluasi model, integrasi LIME, aplikasi Streamlit, dan deployment.
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 Ucapan Terima Kasih
 
-- Universitas Muhammadiyah Malang, Informatics, Machine Learning course
-- Kaggle and Jigsaw for the dataset
-- Hugging Face and Streamlit for model hosting and deployment
+- Universitas Muhammadiyah Malang, Informatika, mata kuliah Machine Learning
+- Kaggle dan Jigsaw atas dataset
+- Hugging Face dan Streamlit atas hosting model dan deployment
 
 ---
 
-## 📞 Contact
+## 📞 Kontak
 
 - 📧 Email: afifuddinfajrulfalah@webmail.umm.ac.id
 - 🐱 GitHub: [@Afifuddinfala](https://github.com/Afifuddinfala)
@@ -424,19 +424,19 @@ Data exploration, model training and evaluation, LIME integration, Streamlit app
 
 ---
 
-## 📊 Quick Stats
+## 📊 Statistik Singkat
 
 <div align="center">
 
-| Metric | Value |
+| Metrik | Nilai |
 |---|---|
 | 🏆 Best Macro F1 | 0.6067 (DistilBERT) |
 | 📈 Best Micro F1 | 0.6697 (DistilBERT) |
-| 📦 Models | 2 |
-| 🏷️ Labels | 6 |
-| 📚 Training samples | 159,571 |
-| 🧪 Test samples | 63,978 |
+| 📦 Jumlah model | 2 |
+| 🏷️ Jumlah label | 6 |
+| 📚 Data latih | 159.571 |
+| 🧪 Data uji | 63.978 |
 
-**Made for UAP Machine Learning, Semester 7**
+**Dibuat untuk UAP Machine Learning, Semester 7**
 
 </div>
